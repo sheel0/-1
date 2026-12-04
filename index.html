@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serenity — Студия массажа и лазерной эпиляции</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cream': '#FAF6F0',
+                        'cream-dark': '#F2EAE1',
+                        'chocolate': '#3E2C23',
+                        'coffee': '#8C6D5E',
+                        'coffee-light': '#A68A7B',
+                        'rose': '#D4A0A0',
+                        'rose-light': '#F0D4D4',
+                        'rose-deep': '#C4787A',
+                        'gold': '#C9A96E',
+                        'gold-light': '#E8D5A3',
+                        'sage': '#9CAF88',
+                        'sage-light': '#D4E2CB',
+                        'terracotta': '#C67D5B',
+                        'lavender': '#B8A9C9',
+                        'lavender-light': '#E0D6EB',
+                        'peach': '#F5C7A9',
+                        'mauve': '#9B7E9B',
+                    },
+                    fontFamily: {
+                        'serif': ['Cormorant Garamond', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .btn-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(140, 109, 94, 0.25);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(62, 44, 35, 0.12);
+        }
+
+        .details-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+
+        .details-toggle svg {
+            flex-shrink: 0;
+        }
+
+        #bookingModal {
+            z-index: 100;
+        }
+
+        .booking-card {
+            animation: modalIn 0.28s ease-out;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(18px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gradient-rose {
+            background: linear-gradient(135deg, #F0D4D4 0%, #FAF6F0 100%);
+        }
+        
+        .gradient-sage {
+            background: linear-gradient(135deg, #D4E2CB 0%, #FAF6F0 100%);
+        }
+        
+        .gradient-gold {
+            background: linear-gradient(135deg, #E8D5A3 0%, #FAF6F0 100%);
+        }
+        
+        .gradient-lavender {
+            background: linear-gradient(135deg, #E0D6EB 0%, #FAF6F0 100%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #3E2C23 0%, #8C6D5E 50%, #C4787A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-overlay {
+            background:
+                radial-gradient(
+                    48% 46% at 50% 45%,
+                    rgba(250, 246, 240, 0.94) 0%,
+                    rgba(250, 246, 240, 0.84) 40%,
+                    rgba(250, 246, 240, 0.38) 75%,
+                    rgba(250, 246, 240, 0.12) 100%
+                ),
+                linear-gradient(
+                    180deg,
+                    rgba(250, 246, 240, 0.85) 0%,
+                    rgba(250, 246, 240, 0.35) 25%,
+                    rgba(250, 246, 240, 0) 45%
+                );
+        }
+
+        @media (max-width: 768px) {
+            .hero-overlay {
+                background:
+                    radial-gradient(
+                        95% 52% at 50% 42%,
+                        rgba(250, 246, 240, 0.94) 0%,
+                        rgba(250, 246, 240, 0.88) 55%,
+                        rgba(250, 246, 240, 0.6) 100%
+                    ),
+                    linear-gradient(
+                        180deg,
+                        rgba(250, 246, 240, 0.9) 0%,
+                        rgba(250, 246, 240, 0.55) 45%,
+                        rgba(250, 246, 240, 0.35) 100%
+                    );
+            }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .blob-1 {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212, 160, 160, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: blobMove1 8s ease-in-out infinite;
+        }
+
+        .blob-2 {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(156, 175, 136, 0.25) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: blobMove2 10s ease-in-out infinite;
+        }
+
+        @keyframes blobMove1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -20px) scale(1.1); }
+        }
+
+        @keyframes blobMove2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-20px, 30px) scale(0.9); }
+        }
+    </style>
+</head>
+<body class="bg-cream font-sans text-chocolate">
+    
+    <!-- Header -->
+    <header class="fixed w-full bg-cream/90 backdrop-blur-md shadow-sm z-50 border-b border-cream-dark">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-rose to-terracotta flex items-center justify-center">
+                        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                    <span class="font-serif text-2xl font-bold text-chocolate tracking-wide">Serenity</span>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#services" class="text-chocolate hover:text-rose-deep transition-colors font-medium">Прайс</a>
+                    <a href="#about" class="text-chocolate hover:text-rose-deep transition-colors font-medium">О студии</a>
+                    <a href="#contacts" class="text-chocolate hover:text-rose-deep transition-colors font-medium">Контакты</a>
+                </nav>
+                <button type="button" class="btn-hover bg-gradient-to-r from-coffee to-rose-deep text-white px-6 py-2.5 rounded-full font-medium shadow-md" data-open-booking>
+                    Записаться
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background - Massage procedure photo -->
+        <div class="absolute inset-0 z-0">
+            <img src="assets/hero-massage.jpg"
+                 alt="Массажный сеанс в студии Serenity"
+                 class="w-full h-full object-cover object-center"
+                 fetchpriority="high">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+
+        <!-- Decorative blobs -->
+        <div class="blob-1 top-20 right-10 z-0 hidden lg:block"></div>
+        <div class="blob-2 bottom-20 left-10 z-0 hidden lg:block"></div>
+        
+        <div class="container mx-auto px-6 text-center relative z-10 fade-in">
+            <div class="inline-flex items-center space-x-2 bg-white/60 backdrop-blur-sm px-4 py-2 rounded-full mb-8 border border-rose-light/50">
+                <span class="w-2 h-2 rounded-full bg-sage animate-pulse"></span>
+                <span class="text-sm text-coffee font-medium">Студия красоты и здоровья</span>
+            </div>
+            
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-chocolate mb-6 leading-tight">
+                <span class="text-gradient">Забота о теле</span><br>
+                <span class="text-chocolate">— искусство красоты</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-coffee mb-12 max-w-2xl mx-auto font-light leading-relaxed">
+                Погрузитесь в мир гармонии и расслабления. Профессиональный массаж и лазерная эпиляция в атмосфере абсолютного уюта.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button type="button" class="btn-hover bg-gradient-to-r from-chocolate to-coffee text-white px-10 py-4 rounded-full text-lg font-medium shadow-xl" data-open-booking>
+                    Записаться онлайн
+                </button>
+                <a href="#services" class="btn-hover border-2 border-coffee text-coffee px-10 py-4 rounded-full text-lg font-medium hover:bg-coffee hover:text-white transition-all">
+                    Наши услуги
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-cream-dark relative overflow-hidden">
+        <!-- Decorative elements -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-rose-light/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-48 h-48 bg-sage-light/20 rounded-full blur-3xl"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <span class="inline-block bg-rose-light/40 text-rose-deep px-4 py-1 rounded-full text-sm font-medium mb-4">Наши услуги</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-chocolate mb-4">
+                    Выберите свою процедуру
+                </h2>
+                <p class="text-coffee-light text-lg max-w-2xl mx-auto">
+                    Каждая процедура — это индивидуальный подход и безупречное качество
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                
+                <!-- Massage Card -->
+                <div class="card-hover bg-white rounded-3xl p-8 shadow-lg border border-rose-light/30 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-rose-light/30 to-transparent rounded-bl-full"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-gradient-to-br from-rose to-rose-deep rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold text-chocolate mb-6">Массаж</h3>
+                        <div class="space-y-4">
+                            <div class="pb-4 border-b border-rose-light/30">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <span class="text-lg font-medium text-chocolate">Массаж спины</span>
+                                        <p class="text-sm text-coffee-light">Расслабление и снятие напряжения</p>
+                                    </div>
+                                    <span class="text-xl font-bold text-rose-deep">700 ₽</span>
+                                </div>
+                                <button type="button" class="details-toggle mt-2 inline-flex items-center gap-1 text-sm font-medium text-rose-deep hover:text-chocolate transition-colors" aria-expanded="false" aria-controls="details-back">
+                                    <span class="toggle-label">Подробнее</span>
+                                    <svg class="toggle-chevron w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </button>
+                                <div id="details-back" class="details-panel" aria-hidden="true">
+                                    <div class="details-panel-inner pt-3 text-sm leading-relaxed text-coffee">
+                                        <p>Классический массаж спины прорабатывает все отделы — от шейно-воротниковой зоны до поясницы. Снимает мышечные зажимы после сидячей работы, улучшает осанку и кровообращение, помогает при хронической усталости. Работаем с тёплыми маслами, а интенсивность подбираем по вашим ощущениям — от мягкого расслабляющего до глубокого прорабатывающего.</p>
+                                        <ul class="mt-3 space-y-1.5">
+                                            <li class="flex gap-2"><span class="text-rose-deep">•</span><span>Длительность — 40–60 минут</span></li>
+                                            <li class="flex gap-2"><span class="text-rose-deep">•</span><span>Курс — от 5 сеансов, 1–2 раза в неделю</span></li>
+                                            <li class="flex gap-2"><span class="text-rose-deep">•</span><span>Эффект — лёгкость в спине уже после первого сеанса</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pb-4 border-b border-rose-light/30">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <span class="text-lg font-medium text-chocolate">Массаж лица</span>
+                                        <p class="text-sm text-coffee-light">Омоложение и тонус кожи</p>
+                                    </div>
+                                    <span class="text-xl font-bold text-rose-deep">900 ₽</span>
+                                </div>
+                                <button type="button" class="details-toggle mt-2 inline-flex items-center gap-1 text-sm font-medium text-rose-deep hover:text-chocolate transition-colors" aria-expanded="false" aria-controls="details-face">
+                                    <span class="toggle-label">Подробнее</span>
+                                    <svg class="toggle-chevron w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </button>
+                                <div id="details-face" class="details-panel" aria-hidden="true">
+                                    <div class="details-panel-inner pt-3 text-sm leading-relaxed text-coffee">
+                                        <p>Пластический массаж лица работает с глубокими слоями кожи и мимическими мышцами. Убирает отёчность, разглаживает мелкие морщины, возвращает чёткость овала и естественное сияние — без инъекций и аппаратов. Техника сочетает лимфодренаж и мягкую проработку мышц, поэтому лицо выглядит отдохнувшим уже после первого сеанса.</p>
+                                        <ul class="mt-3 space-y-1.5">
+                                            <li class="flex gap-2"><span class="text-rose-deep">•</span><span>Длительность — 30–40 минут</span></li>
+                                            <li class="flex gap-2"><span class="text-rose-deep">•</span><span>Курс — 8–10 процедур, 1–2 раза в неделю</span></li>
+                                            <li class="flex gap-2"><span class="text-rose-deep">•</span><span>Эффект — подтянутый овал и ровный тон кожи</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pb-4 border-b border-rose-light/30">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <span class="text-lg font-medium text-chocolate">Массаж ягодиц</span>
+                                        <p class="text-sm text-coffee-light">Антицеллюлитный эффект</p>
+                                    </div>
+                                    <span class="text-xl font-bold text-rose-deep">1 100 ₽</span>
+                                </div>
+                                <button type="button" class="details-toggle mt-2 inline-flex items-center gap-1 text-sm font-medium text-rose-deep hover:text-chocolate transition-colors" aria-expanded="false" aria-controls="details-glutes">
+                                    <span class="toggle-label">Подробнее</span>
+                                    <svg class="toggle-chevron w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </button>
+                                <div id="details-glutes" class="details-panel" aria-hidden="true">
+                                    <div class="details-panel-inner pt-3 text-sm leading-relaxed text-coffee">
+                                        <p>Интенсивная антицеллюлитная проработка бёдер и ягодиц. Усиливает лимфодренаж, уменьшает проявления целлюлита, делает кожу более упругой и гладкой. Чередуем глубокие приёмы с моделирующими маслами и уделяем внимание зонам, которые вы хотите проработать в первую очередь.</p>
+                                        <ul class="mt-3 space-y-1.5">
+                                            <li class="flex gap-2"><span class="text-rose-deep">•</span><span>Длительность — 30–40 минут</span></li>
+                                            <li class="flex gap-2"><span class="text-rose-deep">•</span><span>Курс — 10–12 процедур через 1–2 дня</span></li>
+                                            <li class="flex gap-2"><span class="text-rose-deep">•</span><span>Эффект — кожа заметно ровнее уже после третьего сеанса</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Laser Epilation Card -->
+                <div class="card-hover bg-white rounded-3xl p-8 shadow-lg border border-lavender-light/30 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-lavender-light/30 to-transparent rounded-bl-full"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-gradient-to-br from-lavender to-mauve rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold text-chocolate mb-6">Лазерная эпиляция</h3>
+                        <div class="space-y-4">
+                            <div class="pb-4 border-b border-lavender-light/30">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <span class="text-lg font-medium text-chocolate">Зона бикини</span>
+                                        <p class="text-sm text-coffee-light">Безболезненно и эффективно</p>
+                                    </div>
+                                    <span class="text-xl font-bold text-mauve">2 500 ₽</span>
+                                </div>
+                                <button type="button" class="details-toggle mt-2 inline-flex items-center gap-1 text-sm font-medium text-mauve hover:text-chocolate transition-colors" aria-expanded="false" aria-controls="details-bikini">
+                                    <span class="toggle-label">Подробнее</span>
+                                    <svg class="toggle-chevron w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </button>
+                                <div id="details-bikini" class="details-panel" aria-hidden="true">
+                                    <div class="details-panel-inner pt-3 text-sm leading-relaxed text-coffee">
+                                        <p>Деликатная эпиляция диодным лазером: луч прицельно воздействует на фолликул, не повреждая кожу вокруг. Встроенное охлаждение делает процедуру комфортной, а результат сохраняется надолго. Перед сеансом мастер подбирает мощность под ваш фототип и чувствительность кожи.</p>
+                                        <ul class="mt-3 space-y-1.5">
+                                            <li class="flex gap-2"><span class="text-mauve">•</span><span>Длительность — 15–20 минут</span></li>
+                                            <li class="flex gap-2"><span class="text-mauve">•</span><span>Курс — 6–8 процедур с интервалом 3–4 недели</span></li>
+                                            <li class="flex gap-2"><span class="text-mauve">•</span><span>Эффект — волосы тоньше и реже уже после первого сеанса</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pb-4 border-b border-lavender-light/30">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <span class="text-lg font-medium text-chocolate">Лицо</span>
+                                        <p class="text-sm text-coffee-light">Гладкая кожа навсегда</p>
+                                    </div>
+                                    <span class="text-xl font-bold text-mauve">3 000 ₽</span>
+                                </div>
+                                <button type="button" class="details-toggle mt-2 inline-flex items-center gap-1 text-sm font-medium text-mauve hover:text-chocolate transition-colors" aria-expanded="false" aria-controls="details-face-laser">
+                                    <span class="toggle-label">Подробнее</span>
+                                    <svg class="toggle-chevron w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </button>
+                                <div id="details-face-laser" class="details-panel" aria-hidden="true">
+                                    <div class="details-panel-inner pt-3 text-sm leading-relaxed text-coffee">
+                                        <p>Удаление нежелательных волос на верхней губе, подбородке и щеках. Лазер работает с волосами любого типа, риск раздражения минимален, период реабилитации не требуется. Сразу после процедуры можно наносить макияж и возвращаться к обычным делам.</p>
+                                        <ul class="mt-3 space-y-1.5">
+                                            <li class="flex gap-2"><span class="text-mauve">•</span><span>Длительность — 10–15 минут</span></li>
+                                            <li class="flex gap-2"><span class="text-mauve">•</span><span>Курс — 6–8 сеансов с интервалом 3–4 недели</span></li>
+                                            <li class="flex gap-2"><span class="text-mauve">•</span><span>Эффект — гладкая кожа без ежедневного бритья</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section id="about" class="py-24 bg-cream relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gold-light/10 rounded-full blur-3xl"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <span class="inline-block bg-sage-light/40 text-sage px-4 py-1 rounded-full text-sm font-medium mb-4">Преимущества</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-chocolate mb-4">
+                    Почему выбирают нас
+                </h2>
+                <p class="text-coffee-light text-lg max-w-2xl mx-auto">
+                    Мы создаём пространство, где каждая деталь продумана для вашего комфорта
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                
+                <!-- Advantage 1 - Rose -->
+                <div class="card-hover gradient-rose rounded-2xl p-6 text-center border border-rose-light/30">
+                    <div class="w-14 h-14 bg-white/80 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+                        <svg class="w-7 h-7 text-rose-deep" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-chocolate mb-2">Опытный мастер</h3>
+                    <p class="text-coffee text-sm">Сертифицированный специалист с многолетним опытом работы</p>
+                </div>
+
+                <!-- Advantage 2 - Sage -->
+                <div class="card-hover gradient-sage rounded-2xl p-6 text-center border border-sage-light/30">
+                    <div class="w-14 h-14 bg-white/80 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+                        <svg class="w-7 h-7 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-chocolate mb-2">Современное оборудование</h3>
+                    <p class="text-coffee text-sm">Используем только передовые технологии и аппаратуру</p>
+                </div>
+
+                <!-- Advantage 3 - Gold -->
+                <div class="card-hover gradient-gold rounded-2xl p-6 text-center border border-gold-light/30">
+                    <div class="w-14 h-14 bg-white/80 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+                        <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-chocolate mb-2">Стерильность и комфорт</h3>
+                    <p class="text-coffee text-sm">Безупречная чистота и уютная атмосфера для вашего спокойствия</p>
+                </div>
+
+                <!-- Advantage 4 - Lavender -->
+                <div class="card-hover gradient-lavender rounded-2xl p-6 text-center border border-lavender-light/30">
+                    <div class="w-14 h-14 bg-white/80 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+                        <svg class="w-7 h-7 text-mauve" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-chocolate mb-2">Индивидуальный подход</h3>
+                    <p class="text-coffee text-sm">Персональные программы ухода с учётом ваших особенностей</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacts" class="bg-chocolate text-cream py-16 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-rose via-gold to-lavender"></div>
+        <div class="absolute bottom-0 right-0 w-64 h-64 bg-coffee/10 rounded-full blur-3xl"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-3 gap-10 mb-12">
+                
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-rose to-terracotta flex items-center justify-center">
+                            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                        <span class="font-serif text-2xl font-bold">Serenity</span>
+                    </div>
+                    <p class="text-cream/60 text-sm leading-relaxed">
+                        Место, где ваше тело обретает гармонию, а душа — спокойствие. Доверьте свою красоту профессионалам.
+                    </p>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="font-serif text-xl font-bold mb-4 text-gold-light">Контакты</h3>
+                    <div class="space-y-3 text-cream/80">
+                        <p class="flex items-center space-x-2">
+                            <span class="text-rose-light">📍</span>
+                            <span>г. Москва, ул. Примерная, д. 123</span>
+                        </p>
+                        <p class="flex items-center space-x-2">
+                            <span class="text-sage-light">📞</span>
+                            <span>+7 (999) 123-45-67</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Working Hours -->
+                <div>
+                    <h3 class="font-serif text-xl font-bold mb-4 text-gold-light">График работы</h3>
+                    <p class="text-cream/80">По записи</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-cream/10 pt-8 text-center text-cream/50 text-sm">
+                <p>&copy; 2024 Serenity Studio. Все права защищены. Создано с <span class="text-rose">♥</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 z-[100] hidden" aria-hidden="true">
+        <div class="absolute inset-0 bg-chocolate/50 backdrop-blur-sm"></div>
+        <div class="relative h-full overflow-y-auto flex items-start sm:items-center justify-center p-4 py-10">
+            <div class="booking-card relative w-full max-w-md bg-cream rounded-3xl shadow-2xl border border-cream-dark" data-modal-card role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+                <button type="button" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/70 hover:bg-white text-coffee flex items-center justify-center transition-colors" data-close-booking aria-label="Закрыть">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+                <div class="p-8 md:p-10">
+                    <span class="inline-block bg-gold-light/40 text-gold px-4 py-1 rounded-full text-sm font-medium mb-4">Онлайн-запись</span>
+                    <h2 id="bookingTitle" class="font-serif text-3xl md:text-4xl font-bold text-chocolate mb-2">Запишитесь на процедуру</h2>
+                    <p class="text-coffee-light text-sm mb-6">Оставьте имя и номер телефона — перезвоним в течение 15 минут и подберём удобное время.</p>
+
+                    <form id="bookingForm" novalidate>
+                        <div class="mb-4">
+                            <label for="bookingName" class="block text-chocolate font-medium mb-2 text-sm">Имя и фамилия</label>
+                            <input type="text" id="bookingName" name="name" autocomplete="name" placeholder="Анна Иванова"
+                                   class="w-full px-5 py-3.5 rounded-xl border border-cream-dark focus:border-rose focus:ring-2 focus:ring-rose/20 outline-none transition-all bg-cream/50">
+                            <p id="bookingNameError" class="hidden mt-1.5 text-xs text-rose-deep">Укажите имя и фамилию</p>
+                        </div>
+                        <div class="mb-6">
+                            <label for="bookingPhone" class="block text-chocolate font-medium mb-2 text-sm">Номер телефона</label>
+                            <input type="tel" id="bookingPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"
+                                   class="w-full px-5 py-3.5 rounded-xl border border-cream-dark focus:border-sage focus:ring-2 focus:ring-sage/20 outline-none transition-all bg-cream/50">
+                            <p id="bookingPhoneError" class="hidden mt-1.5 text-xs text-rose-deep">Введите номер телефона полностью</p>
+                        </div>
+                        <button type="submit" class="btn-hover w-full bg-gradient-to-r from-coffee via-rose-deep to-mauve text-white py-4 rounded-xl font-medium text-lg shadow-lg hover:shadow-xl">
+                            Отправить заявку
+                        </button>
+                        <p class="text-center text-coffee-light text-xs mt-3">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+                    </form>
+
+                    <div id="bookingSuccess" class="hidden text-center py-6" role="status">
+                        <div class="w-16 h-16 bg-gradient-to-br from-sage to-sage-light rounded-full flex items-center justify-center mx-auto mb-4 shadow-md">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-chocolate mb-2">Заявка отправлена!</h3>
+                        <p id="bookingSuccessText" class="text-coffee-light text-sm mb-6">Спасибо! Мы перезвоним в течение 15 минут.</p>
+                        <button type="button" class="btn-hover w-full bg-chocolate text-cream py-3.5 rounded-xl font-medium" data-close-booking>Хорошо</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // "Подробнее" toggles for service items
+        document.querySelectorAll('.details-toggle').forEach(function (btn) {
+            const panel = document.getElementById(btn.getAttribute('aria-controls'));
+            if (!panel) return;
+            const label = btn.querySelector('.toggle-label');
+            const chevron = btn.querySelector('.toggle-chevron');
+
+            function setOpen(open) {
+                btn.setAttribute('aria-expanded', String(open));
+                panel.setAttribute('aria-hidden', String(!open));
+                label.textContent = open ? 'Свернуть' : 'Подробнее';
+                chevron.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+                if (open) {
+                    panel.style.maxHeight = panel.scrollHeight + 'px';
+                } else {
+                    panel.style.maxHeight = panel.scrollHeight + 'px';
+                    void panel.offsetHeight;
+                    panel.style.maxHeight = '0px';
+                }
+            }
+
+            btn.addEventListener('click', function () {
+                setOpen(btn.getAttribute('aria-expanded') !== 'true');
+            });
+
+            panel.addEventListener('transitionend', function (e) {
+                if (e.propertyName === 'max-height' && btn.getAttribute('aria-expanded') === 'true') {
+                    panel.style.maxHeight = 'none';
+                }
+            });
+        });
+
+        // Booking modal
+        (function () {
+            const modal = document.getElementById('bookingModal');
+            if (!modal) return;
+            const dialog = modal.querySelector('[data-modal-card]');
+            const form = document.getElementById('bookingForm');
+            const success = document.getElementById('bookingSuccess');
+            const nameInput = document.getElementById('bookingName');
+            const phoneInput = document.getElementById('bookingPhone');
+            const nameError = document.getElementById('bookingNameError');
+            const phoneError = document.getElementById('bookingPhoneError');
+            let lastFocused = null;
+
+            function formatPhone(value) {
+                let digits = value.replace(/\D/g, '');
+                if (!digits) return '';
+                if (digits[0] === '8') digits = '7' + digits.slice(1);
+                if (digits[0] !== '7') digits = '7' + digits;
+                digits = digits.slice(0, 11);
+                let out = '+7';
+                if (digits.length > 1) out += ' (' + digits.slice(1, 4);
+                if (digits.length >= 5) out += ') ' + digits.slice(4, 7);
+                if (digits.length >= 8) out += '-' + digits.slice(7, 9);
+                if (digits.length >= 10) out += '-' + digits.slice(9, 11);
+                return out;
+            }
+
+            function setError(input, errorEl, show) {
+                errorEl.classList.toggle('hidden', !show);
+                input.style.borderColor = show ? '#C4787A' : '';
+            }
+
+            function open() {
+                lastFocused = document.activeElement;
+                form.reset();
+                form.classList.remove('hidden');
+                success.classList.add('hidden');
+                setError(nameInput, nameError, false);
+                setError(phoneInput, phoneError, false);
+                modal.classList.remove('hidden');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                window.setTimeout(function () { nameInput.focus(); }, 60);
+            }
+
+            function close() {
+                modal.classList.add('hidden');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+            }
+
+            document.querySelectorAll('[data-open-booking]').forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    open();
+                });
+            });
+
+            modal.querySelectorAll('[data-close-booking]').forEach(function (btn) {
+                btn.addEventListener('click', close);
+            });
+
+            modal.addEventListener('click', function (e) {
+                if (!e.target.closest('[data-modal-card]')) close();
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (modal.classList.contains('hidden')) return;
+                if (e.key === 'Escape') { close(); return; }
+                if (e.key !== 'Tab') return;
+                const items = Array.prototype.slice.call(dialog.querySelectorAll(
+                    'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
+                )).filter(function (el) { return el.offsetParent !== null; });
+                if (!items.length) return;
+                const first = items[0];
+                const last = items[items.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault(); last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault(); first.focus();
+                }
+            });
+
+            phoneInput.addEventListener('input', function () {
+                this.value = formatPhone(this.value);
+                setError(this, phoneError, false);
+            });
+
+            nameInput.addEventListener('input', function () {
+                setError(this, nameError, false);
+            });
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const value = nameInput.value.trim();
+                const digits = phoneInput.value.replace(/\D/g, '');
+                const nameOk = value.length >= 2;
+                const phoneOk = digits.length === 11;
+                setError(nameInput, nameError, !nameOk);
+                setError(phoneInput, phoneError, !phoneOk);
+                if (!nameOk || !phoneOk) {
+                    (nameOk ? phoneInput : nameInput).focus();
+                    return;
+                }
+                document.getElementById('bookingSuccessText').textContent =
+                    'Спасибо, ' + value + '! Мы перезвоним в течение 15 минут.';
+                form.classList.add('hidden');
+                success.classList.remove('hidden');
+                const okButton = success.querySelector('[data-close-booking]');
+                if (okButton) okButton.focus();
+            });
+        })();
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (!href || href.length < 2) return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card-hover').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+
+</body>
+</html>
